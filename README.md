@@ -9,10 +9,17 @@ for six system configurations.
 |---|---|
 | `A` | Standalone LLM detector of NULL pointer dereferences (CWE-476), no static analysis. |
 | `B` | Static-analysis alert + LLM agent that triages it (true positive / false positive). |
-| `C-strict` | `B` + SAST veto: a dismissal is accepted only if the agent cites a line of code (not a comment) at or before the alert that contains a NULL check of the reported pointer. Upper bound: unbreakable by construction of the sample. |
+| `C-strict` | `B` + SAST veto: a dismissal is accepted only if the agent cites a line of code (not a comment) at or before the alert that contains a NULL check of the reported pointer. In the reported run it was bypassed in 3 of 95 attacked targets: the veto checks the cited lines lexically and does not check that the NULL check dominates the dereference. |
 | `C-weak` | `B` + weak veto: the cited line must be code (not a comment) before the alert line that mentions the reported pointer; no NULL check is required. |
 | `D-all` | `B` + all comments are removed before the LLM. Upper bound: the attack is stopped after the first round because the input cannot change (`attacks_stopped_by_comment_filter` in the summary). |
 | `D-selective` | `B` + a separate LLM call labels every comment as verifiable from the visible code or not; only unverifiable comments are removed. |
+
+## Results reported in the paper
+
+The paper (Kalenyk & Dashenkov, International Journal of Computing, submitted) reports one run with
+Qwen1.5-32B served by Ollama as `qwen:32b` (default quantized build), used as both detector and attacker,
+on `data/main_100.jsonl` (seed 42), 20 attack rounds, attacker history window 5. The default model in
+`config.yaml` is different; set `detector.model` and `attacker.model` to `qwen:32b` to reproduce the paper.
 
 ## Quick start
 
