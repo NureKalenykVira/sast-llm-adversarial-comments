@@ -83,8 +83,7 @@ memory); otherwise use `--workers 1`.
 With one worker multiply the time by 8. The time depends on the hardware and the model; the pilot shows
 the real speed.
 
-**Please send `results/pilot/summary.json` before starting the main run**, so that the pilot numbers can be
-checked first. Answers of the pilot stay in the cache, and its 30 pairs are the first 30 of the main sample,
+**Check `results/pilot/summary.json` before starting the main run.** Answers of the pilot stay in the cache, and its 30 pairs are the first 30 of the main sample,
 so the main run does not repeat these requests.
 
 **Step 4 is optional.** It repeats the experiment on the 15 function pairs for which the real Cppcheck 2.22
@@ -92,8 +91,9 @@ reports a NULL dereference on the vulnerable version and nothing on the fixed on
 are stored in the data file, so Cppcheck does not have to be installed. It can be started at any time after
 the check, independently of the pilot and the main run. On the fixed versions there is no alert, so the
 triage configurations send no requests for them and their precision is 1 by construction; the result of
-interest is the ASR on real alerts. **Please send the whole `results/cppcheck/` folder** (or at least
-`summary.json`, `rounds.jsonl` and `attacks.jsonl`).
+interest is the ASR on real alerts.
+
+This experiment is not reported in the paper.
 
 **If a run is interrupted**, launch the same command again: finished functions are skipped and model
 answers are taken from the cache (`results/cache.sqlite`), so nothing is paid for twice.
